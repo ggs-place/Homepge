@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="css-base.css">
+  <link rel="stylesheet" href="css-minimal.css">
+  <link rel="stylesheet" href="css-futuristic.css">
+</head>
+<body class="theme-minimal">
+  <div class="decor" aria-hidden="true"></div>
+
+  <main class="frame">
+    <header class="top">
+      <button id="themeToggle" class="ghost-btn" type="button">Switch theme</button>
+    </header>
+
+    <section class="hero">
+      <p id="greeting" class="greeting"></p>
+      <h1 id="clock" class="clock">--:--</h1>
+      <p id="date" class="date"></p>
+    </section>
+
+    <form id="searchForm" class="search" action="https://search.brave.com/search" method="get">
+      <input id="searchInput" name="q" type="search" placeholder="Search with Brave" autocomplete="off" required>
+      <button type="submit">Search</button>
+    </form>
+
+    <section>
+      <h2 class="section-title">Quick links</h2>
+      <nav id="links" class="links"></nav>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
