@@ -1,0 +1,240 @@
+:root {
+  --bg: #04050a;
+  --surface: rgba(255, 255, 255, .035);
+  --surface-hover: rgba(255, 255, 255, .07);
+  --border: rgba(255, 255, 255, .08);
+  --text: #eef3ff;
+  --muted: #7d8aa6;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --pink: #f472b6;
+  --glow-cyan: 0 0 30px rgba(34, 211, 238, .25);
+  --glow-violet: 0 0 40px rgba(139, 92, 246, .25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 56px 20px;
+}
+
+/* ---------- 3D background scene ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  perspective: 900px;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .55;
+  animation: float 14s ease-in-out infinite;
+}
+.orb-1 { width: 42vmax; height: 42vmax; background: var(--violet); top: -12%; left: -10%; }
+.orb-2 { width: 36vmax; height: 36vmax; background: var(--cyan); bottom: -14%; right: -8%; animation-delay: -5s; }
+.orb-3 { width: 24vmax; height: 24vmax; background: var(--pink); top: 40%; left: 55%; opacity: .25; animation-delay: -9s; }
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(30px, -40px, 60px) scale(1.08); }
+}
+
+/* Receding 3D grid floor */
+.grid-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 70%;
+  background:
+    linear-gradient(rgba(34, 211, 238, .14) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(34, 211, 238, .14) 1px, transparent 1px) 0 0 / 64px 64px;
+  transform: rotateX(68deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, #000 10%, transparent 75%);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 75%);
+  animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 64px, 64px 0; }
+}
+
+/* ---------- Layout ---------- */
+.frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  transform-style: preserve-3d;
+}
+
+.hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 0;
+  transform-style: preserve-3d;
+  transition: transform .15s ease-out;
+}
+
+.greeting {
+  font-size: .95rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.clock {
+  font-size: clamp(4rem, 13vw, 7.5rem);
+  font-weight: 200;
+  letter-spacing: -.03em;
+  line-height: 1;
+  background: linear-gradient(120deg, #ffffff 10%, var(--cyan) 50%, var(--violet) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 60px rgba(34, 211, 238, .2);
+}
+
+.date { color: var(--muted); font-size: 1rem; }
+
+/* ---------- Search ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, .5),
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    var(--glow-cyan);
+  transform: translateZ(30px);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.search:focus-within {
+  border-color: rgba(34, 211, 238, .5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5), var(--glow-cyan), var(--glow-violet);
+}
+.search-icon { color: var(--muted); font-size: 1.1rem; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 6px;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+}
+.search input::placeholder { color: var(--muted); }
+.search button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #04050a;
+  background: linear-gradient(120deg, var(--cyan), var(--violet));
+  box-shadow: var(--glow-cyan);
+  transition: transform .15s ease, filter .15s ease;
+}
+.search button:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+/* ---------- Quick links (3D tilt cards) ---------- */
+.section-title {
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--text);
+  background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.01));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+  transform-style: preserve-3d;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--z, 0px));
+  transition: transform .2s ease-out, box-shadow .3s ease, border-color .3s ease, background .3s ease;
+  will-change: transform;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(34,211,238,.18), transparent 55%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.link:hover {
+  --z: 18px;
+  border-color: rgba(34, 211, 238, .45);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .6), var(--glow-cyan);
+}
+.link:hover::after { opacity: 1; }
+
+.link .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 560px) {
+  body { padding: 32px 14px; }
+  .search { flex-direction: row; padding-left: 14px; }
+  .search-icon { display: none; }
+  .links { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .grid-floor { animation: none; }
+  .link, .hero { transition: none; }
+}
